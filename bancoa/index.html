@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco A - App Digital</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bancoa-theme">
+
+    <div class="container">
+        <div class="card">
+            <header>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                    <div>
+                        <div class="bank-logo">BANCO A</div>
+                        <div class="subtitle">Sistema Digital de Transferências</div>
+                    </div>
+                    <button id="btnLogout" class="btn-logout" style="display: none;">Sair</button>
+                </div>
+            </header>
+
+            <div id="lookupView">
+                <div class="input-group">
+                    <label for="msisdnInput">Aceder com MSISDN</label>
+                    <input type="text" id="msisdnInput" placeholder="Ex: 23000000001" value="23000000001">
+                </div>
+                <button id="btnConsult" class="btn">Entrar na Conta</button>
+            </div>
+
+            <div id="balanceView" style="display: none; margin-top: 25px;">
+                <div class="balance-card">
+                    <div class="balance-label">Olá, <span id="payerName">...</span></div>
+                    <div class="balance-amount" id="balanceText">0.00 CVE</div>
+                    <div class="account-number" id="accountText">...</div>
+                </div>
+
+                <!-- Passo 1 -->
+                <div id="lookupSection" style="margin-top: 30px;">
+                    <div class="section-title">Passo 1: Destinatário</div>
+                    <div class="input-group">
+                        <label>MSISDN do Destinatário</label>
+                        <input type="text" id="destMsisdn" value="23000000004">
+                    </div>
+                    <div class="input-group">
+                        <label>Valor em CVE</label>
+                        <input type="number" id="amount" value="500.00">
+                    </div>
+                    <button id="btnLookup" class="btn btn-secondary">Verificar Beneficiário</button>
+                </div>
+
+                <!-- Passo 2 -->
+                <div id="quoteSection" style="display: none; margin-top: 30px;">
+                    <div class="section-title">Passo 2: Revisar Dados</div>
+                    <p style="margin-bottom: 10px;">Beneficiário: <b id="recipientDisplayName">...</b></p>
+                    <button id="btnQuote" class="btn btn-secondary">Calcular Taxas de Transferência</button>
+                </div>
+
+                <!-- Passo 3 -->
+                <div id="confirmSection" style="display: none; margin-top: 30px;">
+                    <div class="section-title">Passo 3: Finalizar</div>
+                    <div id="quoteDetails" style="background: #f7fafc; padding: 15px; border-radius: 12px; margin-bottom: 15px;"></div>
+                    <button id="btnSend" class="btn">Transferir Agora</button>
+                </div>
+                
+                <div id="status" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../app.js"></script>
+    <script>
+        const app = new BankApp({
+            apiUrl: 'http://63.250.58.252:8081',
+            bankName: 'Banco A'
+        });
+    </script>
+</body>
+</html>

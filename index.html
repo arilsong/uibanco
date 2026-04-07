@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Banking - Mojaloop Interface</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <div class="logo">
+                <span class="icon">🏦</span>
+                <h1>Core Banking</h1>
+            </div>
+            <div class="api-status">
+                <span id="status-dot" class="dot gray"></span>
+                <p id="status-text">Ligando ao Banco A (8081)...</p>
+            </div>
+        </header>
+
+        <main>
+            <!-- Account Section -->
+            <section class="card profile-card">
+                <div class="card-header">
+                    <h2>Consulta de Conta</h2>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="msisdn-lookup" placeholder="Número MSISDN (ex: 23000000001)" value="23000000001">
+                    <button id="btn-consultar">Consultar</button>
+                </div>
+                <div id="account-info" class="hidden">
+                    <div class="balance-display">
+                        <p class="label">Saldo Disponível</p>
+                        <h3 id="display-balance">0.00 <span class="currency">CVE</span></h3>
+                    </div>
+                    <div class="details">
+                        <p><strong>Titular:</strong> <span id="display-name">-</span></p>
+                        <p><strong>Nº Conta:</strong> <span id="display-account">-</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Send Money Section -->
+            <section class="card transfer-card">
+                <div class="card-header">
+                    <h2>Enviar Dinheiro (Interbancário)</h2>
+                </div>
+                <div class="form">
+                    <div class="field">
+                        <label>MSISDN Destino (Banco B)</label>
+                        <input type="text" id="to-msisdn" placeholder="Ex: 23000000004">
+                    </div>
+                    <div class="field">
+                        <label>Valor a Enviar (CVE)</label>
+                        <input type="number" id="transfer-amount" placeholder="0.00">
+                    </div>
+                    <button id="btn-enviar" class="primary">Efetuar Transferência via HUB</button>
+                </div>
+                <div id="transfer-status" class="status-box hidden"></div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="env-switcher">
+                <label>API Base:</label>
+                <input type="text" id="api-base" value="http://63.250.58.252:8081">
+            </div>
+            <p>&copy; 2026 Core Banking System - Mojaloop Hub Integrated</p>
+        </footer>
+    </div>
+
+    <!-- Modal Success/Error -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-msg"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
